@@ -1,6 +1,7 @@
 <!-- STARK INDUSTRIES // J.A.R.V.I.S. HUD HEADER -->
+<h1 align="center">🔴 STARK HUD // SAISRIRAM SR ⚡</h1>
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:8B0000,50:E62429,100:FFD700&height=210&section=header&text=STARK%20HUD%20//%20SAISRIRAM&fontSize=42&fontColor=FFD700&animation=fadeIn&fontAlignY=38&desc=MARK%20LXXXV%20%E2%80%A2%20MOBILE%2C%20WEB%20%26%20AI%20ARCHITECT&descAlignY=60&descSize=16" width="100%" />
+  <b>MARK LXXXV • MOBILE, WEB &amp; AI ARCHITECT</b>
 </p>
 
 <!-- ANIMATED J.A.R.V.I.S. TYPING TELEMETRY -->
@@ -141,5 +142,5 @@ STATUS:       "Sometimes you gotta run before you can walk."
 
 <!-- STARK FOOTER -->
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:FFD700,50:E62429,100:8B0000&height=100&section=footer" width="100%" />
+  <sub>⚡ <b>STARK INDUSTRIES R&amp;D</b> • <i>"I am Iron Man."</i> ⚡</sub>
 </p>
