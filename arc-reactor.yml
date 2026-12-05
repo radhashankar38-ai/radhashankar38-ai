@@ -1,0 +1,45 @@
+name: Update Arc Reactor Contributions
+
+on:
+  # Refresh four times per hour. GitHub may delay scheduled jobs during high load.
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+  # Run once when the tracker code/workflow is changed, but not when the SVG is committed.
+  push:
+    paths:
+      - ".github/workflows/arc-reactor.yml"
+      - "scripts/generate_arc_reactor.py"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: arc-reactor-update
+  cancel-in-progress: false
+
+jobs:
+  update-arc-reactor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out profile repository
+        uses: actions/checkout@v4
+
+      - name: Generate live contribution SVG
+        env:
+          GITHUB_USERNAME: ${{ github.repository_owner }}
+          CONTRIBUTIONS_TOKEN: ${{ secrets.CONTRIBUTIONS_TOKEN }}
+        run: python3 scripts/generate_arc_reactor.py
+
+      - name: Commit updated reactor graphic
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/arc-reactor.svg
+          if git diff --cached --quiet; then
+            echo "Contribution graphic is already up to date."
+          else
+            git commit -m "chore: refresh Arc Reactor contribution tracker"
+            git push
+          fi
