@@ -69,3 +69,19 @@
 ```
 
 </details>
+
+
+
+<div align="center">
+
+<h2>ARC REACTOR — LIVE GITHUB ACTIVITY</h2>
+
+<img
+  src="./assets/arc-reactor.svg"
+  width="100%"
+  alt="Live Arc Reactor contribution tracker"
+/>
+
+<p>BUILD • CODE • INNOVATE</p>
+
+</div>
