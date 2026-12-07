@@ -107,13 +107,13 @@ def build_arc_reactor_svg(by_month: dict, total_str: str) -> str:
     H = 820
     CX, CY = 410.0, 410.0
 
-    # GitHub Dark Green palette tuned for crisp LED contrast inside dark Stark sectors
+    # Arc Reactor Blue LED palette tuned for crisp contrast inside dark Stark sectors
     LEVEL_FILLS = {
-        0: "#222C38",   # unlit dark coil cell
-        1: "#1B8A44",   # low (bright enough to glow clearly)
-        2: "#26B856",   # medium-low
-        3: "#39E06C",   # medium-high
-        4: "#66FF96",   # high
+        0: "#1E2936",   # unlit dark coil cell
+        1: "#1769BA",   # low (bright cobalt blue)
+        2: "#2896F3",   # medium-low (electric Stark blue)
+        3: "#48C7FF",   # medium-high (bright Arc cyan-blue)
+        4: "#8EF0FF",   # high (blazing Arc ice-blue)
     }
 
     # 1. Outer Ring & Sector Background Geometry
@@ -161,9 +161,9 @@ def build_arc_reactor_svg(by_month: dict, total_str: str) -> str:
             rx = grid_x0 + cc * (CELL + GAP)
             ry = grid_y0 + rr * (CELL + GAP)
             fill = LEVEL_FILLS.get(lv, LEVEL_FILLS[0])
-            stroke = "#324152" if lv == 0 else "#8BFFA8"
+            stroke = "#2D3B4D" if lv == 0 else "#A5F3FC"
             sw = "0.7" if lv == 0 else "0.6"
-            glow = ' filter="url(#greenGlow)"' if lv >= 2 else ""
+            glow = ' filter="url(#blueGlow)"' if lv >= 2 else ""
             grid_rects.append(
                 f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{CELL}" height="{CELL}" rx="2.2" fill="{fill}" stroke="{stroke}" stroke-width="{sw}"{glow}/>'
             )
@@ -266,8 +266,8 @@ def build_arc_reactor_svg(by_month: dict, total_str: str) -> str:
       </feMerge>
     </filter>
 
-    <filter id="greenGlow" x="-35%" y="-35%" width="170%" height="170%">
-      <feGaussianBlur stdDeviation="1.4" result="blur"/>
+    <filter id="blueGlow" x="-35%" y="-35%" width="170%" height="170%">
+      <feGaussianBlur stdDeviation="1.6" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
         <feMergeNode in="SourceGraphic"/>
@@ -326,18 +326,3 @@ def build_arc_reactor_svg(by_month: dict, total_str: str) -> str:
     <animateTransform attributeName="transform" type="rotate" from="0 {CX} {CY}" to="360 {CX} {CY}" dur="18s" repeatCount="indefinite"/>
   </g>
 </svg>
-'''
-    return svg
-
-
-def main():
-    out_path = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("arc-reactor.svg")
-    by_month, total_str = fetch_contributions(USERNAME)
-    svg = build_arc_reactor_svg(by_month, total_str)
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(svg, encoding="utf-8")
-    print(f"Generated {out_path} ({len(svg)} bytes, total={total_str})")
-
-
-if __name__ == "__main__":
-    main()
