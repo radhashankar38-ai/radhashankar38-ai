@@ -326,3 +326,18 @@ def build_arc_reactor_svg(by_month: dict, total_str: str) -> str:
     <animateTransform attributeName="transform" type="rotate" from="0 {CX} {CY}" to="360 {CX} {CY}" dur="18s" repeatCount="indefinite"/>
   </g>
 </svg>
+'''
+    return svg
+
+
+def main():
+    out_path = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("arc-reactor.svg")
+    by_month, total_str = fetch_contributions(USERNAME)
+    svg = build_arc_reactor_svg(by_month, total_str)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(svg, encoding="utf-8")
+    print(f"Generated {out_path} ({len(svg)} bytes, total={total_str})")
+
+
+if __name__ == "__main__":
+    main()
