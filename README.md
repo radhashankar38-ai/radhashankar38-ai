@@ -131,9 +131,14 @@
       Minimal dark-mode public journal social media web app.<br/>
       <a href="https://pj-alpha-navy.vercel.app">🌐 Live Preview</a> · <a href="https://github.com/radhashankar38-ai/PJ">📦 Repo</a>
     </td>
-    <td width="50%" valign="middle" align="center">
-      <b>⚡ Stark R&amp;D Armory</b><br/>
-      <sub>Explore all mobile, browser extension, AI Studio, and hackathon builds below.</sub>
+    <td width="50%" valign="top">
+      <a href="https://bordom-buster-ten.vercel.app/">
+        <img src="./previews/bordom-buster-ten.png" width="100%" alt="bordom-buster-ten preview">
+      </a>
+        <br/>
+      <b><a href="https://github.com/radhashankar38-ai/Boredom-buster">PJ</a></b> · <code>TypeScript</code><br/>
+      An simple web app with stress busting mini games.<br/>
+      <a href="https://bordom-buster-ten.vercel.app/">🌐 Live Preview</a> . <a href="https://github.com/radhashankar38-ai/Boredom-buster">📦 Repo</a>
     </td>
   </tr>
 </table>
