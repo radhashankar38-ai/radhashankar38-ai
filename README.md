@@ -136,7 +136,7 @@
         <img src="./previews/bordom-buster-ten.png" width="100%" alt="bordom-buster-ten preview">
       </a>
         <br/>
-      <b><a href="https://github.com/radhashankar38-ai/Boredom-buster">PJ</a></b> · <code>TypeScript</code><br/>
+      <b><a href="https://github.com/radhashankar38-ai/Boredom-buster">Boredom-buster</a></b> · <code>TypeScript</code><br/>
       An simple web app with stress busting mini games.<br/>
       <a href="https://bordom-buster-ten.vercel.app/">🌐 Live Preview</a> . <a href="https://github.com/radhashankar38-ai/Boredom-buster">📦 Repo</a>
     </td>
